@@ -202,139 +202,139 @@ def gauss_solve_no_pivot(A, b, verbose=True, eps=1e-12):
 
 
 
-# ── Задача 2. Вырожденная и почти вырожденная матрица ──────
-def analyze_system(name, A, b):
-    print(f"\nСлучай {name}")
+# # ── Задача 2. Вырожденная и почти вырожденная матрица ──────
+# def analyze_system(name, A, b):
+#     print(f"\nСлучай {name}")
     
-    A_np = np.array(A, dtype=float)
-    b_np = np.array(b, dtype=float)
+#     A_np = np.array(A, dtype=float)
+#     b_np = np.array(b, dtype=float)
     
-    detA = np.linalg.det(A_np)
-    rankA = np.linalg.matrix_rank(A_np)
+#     detA = np.linalg.det(A_np)
+#     rankA = np.linalg.matrix_rank(A_np)
     
-    Ab_np = np.column_stack((A_np, b_np))
-    rankAb = np.linalg.matrix_rank(Ab_np)
+#     Ab_np = np.column_stack((A_np, b_np))
+#     rankAb = np.linalg.matrix_rank(Ab_np)
     
-    try:
-        condA = np.linalg.cond(A_np)
-        if np.isinf(condA):
-            cond_str = "бесконечность (матрица вырождена)"
-        else:
-            cond_str = f"{condA:.4f}"
-    except Exception:
-        cond_str = "бесконечность (матрица вырождена)"
+#     try:
+#         condA = np.linalg.cond(A_np)
+#         if np.isinf(condA):
+#             cond_str = "бесконечность (матрица вырождена)"
+#         else:
+#             cond_str = f"{condA:.4f}"
+#     except Exception:
+#         cond_str = "бесконечность (матрица вырождена)"
         
-    n = len(A)
-    print(f"\tdet(A) = {detA:.4e}")
-    print(f"\trank(A) = {rankA}")
-    print(f"\trank([A|b]) = {rankAb}")
-    print(f"\tcond(A) = {cond_str}")
+#     n = len(A)
+#     print(f"\tdet(A) = {detA:.4e}")
+#     print(f"\trank(A) = {rankA}")
+#     print(f"\trank([A|b]) = {rankAb}")
+#     print(f"\tcond(A) = {cond_str}")
     
-    print(f"\nТип решения:")
-    if rankA != rankAb:
-        print("\tСистема несовместна (решений нет), rank(A) != rank([A|b])")
-    elif rankA == rankAb == n:
-        print("\tСистема имеет еддинственное решение, rank(A) = rank([A|b]) = n")
-    elif rankA == rankAb < n:
-        print("\tСистема имеет бесконечно много решений, rank(A) = rank([A|b]) < n")
+#     print(f"\nТип решения:")
+#     if rankA != rankAb:
+#         print("\tСистема несовместна (решений нет), rank(A) != rank([A|b])")
+#     elif rankA == rankAb == n:
+#         print("\tСистема имеет еддинственное решение, rank(A) = rank([A|b]) = n")
+#     elif rankA == rankAb < n:
+#         print("\tСистема имеет бесконечно много решений, rank(A) = rank([A|b]) < n")
         
-    print(f"\nЗапуск метода Гаусса (без выбора ведущего):")
-    try:
-        x = gauss_solve_no_pivot(A, b, verbose=False, eps=1e-12)
-        print(f"\tМетод завершился успешно. Решение: {x}")
-    except ValueError as e:
-        print(f"\tИсключение: {e} (В процессе прямого хода встретился ноль на диагонали)")
-    except ZeroDivisionError:
-         print("\tИсключение: Деление на ноль") 
-    return detA, rankA, rankAb, cond_str
+#     print(f"\nЗапуск метода Гаусса (без выбора ведущего):")
+#     try:
+#         x = gauss_solve_no_pivot(A, b, verbose=False, eps=1e-12)
+#         print(f"\tМетод завершился успешно. Решение: {x}")
+#     except ValueError as e:
+#         print(f"\tИсключение: {e} (В процессе прямого хода встретился ноль на диагонали)")
+#     except ZeroDivisionError:
+#          print("\tИсключение: Деление на ноль") 
+#     return detA, rankA, rankAb, cond_str
 
 
 
-A_A = [[1, 2], [2, 4]]
-b_A = [3, 6]
-analyze_system("A (вырожденная, совместная)", A_A, b_A)
+# A_A = [[1, 2], [2, 4]]
+# b_A = [3, 6]
+# analyze_system("A (вырожденная, совместная)", A_A, b_A)
 
-A_B = [[1, 2], [2, 4]]
-b_B = [3, 7]
-analyze_system("B (вырожденная, несовместная)", A_B, b_B)
+# A_B = [[1, 2], [2, 4]]
+# b_B = [3, 7]
+# analyze_system("B (вырожденная, несовместная)", A_B, b_B)
 
-A_C = [[1, 1], [1, 1.000001]]
-b_C = [2, 2.000001]
-analyze_system("C (почти вырожденная)", A_C, b_C)
+# A_C = [[1, 1], [1, 1.000001]]
+# b_C = [2, 2.000001]
+# analyze_system("C (почти вырожденная)", A_C, b_C)
 
 
-print("\nСлучай С. Ручное решение и сравнение")
+# print("\nСлучай С. Ручное решение и сравнение")
    
-# Ручное решение
-# x1 + x2 = 2
-# x1 + 1.000001*x2 = 2.000001
-# Вычитаем первое из второго: 0.000001*x2 = 0.000001 => x2 = 1
-# Тогда x1 = 2 - 1 = 1
-print("Ручное решение: x1 = 1, x2 = 1")
-x_manual = [1.0, 1.0]
+# # Ручное решение
+# # x1 + x2 = 2
+# # x1 + 1.000001*x2 = 2.000001
+# # Вычитаем первое из второго: 0.000001*x2 = 0.000001 => x2 = 1
+# # Тогда x1 = 2 - 1 = 1
+# print("Ручное решение: x1 = 1, x2 = 1")
+# x_manual = [1.0, 1.0]
     
-# Решение через gauss_solve
-try:
-    x_gauss = gauss_solve_no_pivot(A_C, b_C, verbose=False, eps=1e-12)
-    print(f"gauss_solve (eps=1e-12): x1 = {x_gauss[0]:.6f}, x2 = {x_gauss[1]:.6f}")
-    error = np.linalg.norm(np.array(x_gauss) - np.array(x_manual))
-    print(f"Ошибка (норма разности): {error:.2e}")
-except Exception as e:
-    print(f"Ошибка при запуске gauss_solve: {e}")
+# # Решение через gauss_solve
+# try:
+#     x_gauss = gauss_solve_no_pivot(A_C, b_C, verbose=False, eps=1e-12)
+#     print(f"gauss_solve (eps=1e-12): x1 = {x_gauss[0]:.6f}, x2 = {x_gauss[1]:.6f}")
+#     error = np.linalg.norm(np.array(x_gauss) - np.array(x_manual))
+#     print(f"Ошибка (норма разности): {error:.2e}")
+# except Exception as e:
+#     print(f"Ошибка при запуске gauss_solve: {e}")
 
-print("\nCлучай С. Изменение правой части b = [2, 2.000002]")
-b_C_new = [2, 2.000002]
+# print("\nCлучай С. Изменение правой части b = [2, 2.000002]")
+# b_C_new = [2, 2.000002]
     
-# Ручное решение для новой b
-# x1 + x2 = 2
-# x1 + 1.000001*x2 = 2.000002
-# Вычитаем: 0.000001*x2 = 0.000002 => x2 = 2
-# Тогда x1 = 2 - 2 = 0
-print("Ручное решение для новой b: x1 = 0, x2 = 2")
+# # Ручное решение для новой b
+# # x1 + x2 = 2
+# # x1 + 1.000001*x2 = 2.000002
+# # Вычитаем: 0.000001*x2 = 0.000002 => x2 = 2
+# # Тогда x1 = 2 - 2 = 0
+# print("Ручное решение для новой b: x1 = 0, x2 = 2")
     
-try:
-    x_gauss_new = gauss_solve_no_pivot(A_C, b_C_new, verbose=False, eps=1e-12)
-    print(f"gauss_solve для новой b: x1 = {x_gauss_new[0]:.6f}, x2 = {x_gauss_new[1]:.6f}")
-    delta_x = np.linalg.norm(np.array(x_gauss_new) - np.array(x_gauss))
-    print(f"Изменение решения (по норме): {delta_x:.4f}")
-    print("Объяснение: Малое изменение правой части (на 1e-6) привело к")
-    print("значительному изменению решения (на ~1.0). Это классический")
-    print("пример плохой обусловленности (cond(A) очень велика).")
-except Exception as e:
-     print(f"Ошибка: {e}")
+# try:
+#     x_gauss_new = gauss_solve_no_pivot(A_C, b_C_new, verbose=False, eps=1e-12)
+#     print(f"gauss_solve для новой b: x1 = {x_gauss_new[0]:.6f}, x2 = {x_gauss_new[1]:.6f}")
+#     delta_x = np.linalg.norm(np.array(x_gauss_new) - np.array(x_gauss))
+#     print(f"Изменение решения (по норме): {delta_x:.4f}")
+#     print("Объяснение: Малое изменение правой части (на 1e-6) привело к")
+#     print("значительному изменению решения (на ~1.0). Это классический")
+#     print("пример плохой обусловленности (cond(A) очень велика).")
+# except Exception as e:
+#      print(f"Ошибка: {e}")
 
-# Заголовки таблицы (ширина колонок подобрана под содержимое)
-header = f"\n| {'Случай':<6} | {'det(A)':<12} | {'rank(A)':<7} | {'rank([A|b])':<11} | {'cond(A)':<12} | {'Тип решения':<28} | {'Результат gauss_solve':<20} |"
-print(header)
-print("-" * 115)
+# # Заголовки таблицы (ширина колонок подобрана под содержимое)
+# header = f"\n| {'Случай':<6} | {'det(A)':<12} | {'rank(A)':<7} | {'rank([A|b])':<11} | {'cond(A)':<12} | {'Тип решения':<28} | {'Результат gauss_solve':<20} |"
+# print(header)
+# print("-" * 115)
     
-# Данные для строк
-rows = [
-    ("A", "0.0", "1", "1", "беск.", "Бесконечно много", "ValueError (вырождена)"),
-    ("B", "0.0", "1", "2", "беск.", "Нет решений", "ValueError (вырождена)"),
-    ("C", "1e-06", "2", "2", "~ 4e+06", "Единственное", "Найдено, но неустойчиво")
-]
+# # Данные для строк
+# rows = [
+#     ("A", "0.0", "1", "1", "беск.", "Бесконечно много", "ValueError (вырождена)"),
+#     ("B", "0.0", "1", "2", "беск.", "Нет решений", "ValueError (вырождена)"),
+#     ("C", "1e-06", "2", "2", "~ 4e+06", "Единственное", "Найдено, но неустойчиво")
+# ]
     
-# Печатаем строки с выравниванием
-for row in rows:
-    print(f"| {row[0]:<6} | {row[1]:<12} | {row[2]:<7} | {row[3]:<11} | {row[4]:<12} | {row[5]:<28} | {row[6]:<20} |")
+# # Печатаем строки с выравниванием
+# for row in rows:
+#     print(f"| {row[0]:<6} | {row[1]:<12} | {row[2]:<7} | {row[3]:<11} | {row[4]:<12} | {row[5]:<28} | {row[6]:<20} |")
         
-print("=" * 115)
+# print("=" * 115)
 
-print("\nОбъяснение")
-print("det(A) = 0 (Случаи А и В). Это строго вырожденная матрица.")
-print("Система либо не имеет решений, либо имеет их бесконечно много.")
-print("Метод Гаусса ломается (деление на ноль).")
-print("det(A) примерно равному 0 (Случай С). Это почти вырожденная матрица.")
-print("Формально решение единственное, но оно крайне неустойчиво")
-print("к малым ошибкам (в правой части или при округлении).")
-print("cond(A) показывает, во сколько раз может возрасти ошибка.")
+# print("\nОбъяснение")
+# print("det(A) = 0 (Случаи А и В). Это строго вырожденная матрица.")
+# print("Система либо не имеет решений, либо имеет их бесконечно много.")
+# print("Метод Гаусса ломается (деление на ноль).")
+# print("det(A) примерно равному 0 (Случай С). Это почти вырожденная матрица.")
+# print("Формально решение единственное, но оно крайне неустойчиво")
+# print("к малым ошибкам (в правой части или при округлении).")
+# print("cond(A) показывает, во сколько раз может возрасти ошибка.")
 
-print("\nВывод")
-print("det(A) = 0, то Метод Гаусса упадет с ошибкой (деление на ноль).")
-print("rank(A) < n, то система вырождена (нет решений или бесконечно много).")
-print("det(A) примерно равен 0 (cond(A) огромен), то метод формально сработает, но")
-print("результат будет крайне неустойчив к малейшим погрешностям.")
-print("В итоге det и rank показывают, можно ли вообще решать систему,")
-print("а cond показывает, можно ли доверять полученному ответу.")
+# print("\nВывод")
+# print("det(A) = 0, то Метод Гаусса упадет с ошибкой (деление на ноль).")
+# print("rank(A) < n, то система вырождена (нет решений или бесконечно много).")
+# print("det(A) примерно равен 0 (cond(A) огромен), то метод формально сработает, но")
+# print("результат будет крайне неустойчив к малейшим погрешностям.")
+# print("В итоге det и rank показывают, можно ли вообще решать систему,")
+# print("а cond показывает, можно ли доверять полученному ответу.")
 
