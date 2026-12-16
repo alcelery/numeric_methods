@@ -42,7 +42,7 @@ def task1():
     plt.show()
 
 def task2():
-    print("Задание 1")
+    print("Задание 2")
     n_values = [100000, 1000000]
 
     code_loop = "out = []\nfor i in range(N):\n    out.append(i*i)"
@@ -108,7 +108,7 @@ def task2():
     print("в) map + lambda медленнее из-за накладных расходов на lambda.")
 
 def main(): 
-    # task1()
+    task1()
     task2()
 
 main()
